@@ -1,0 +1,47 @@
+{
+    "project_name": "Garuda Eye",
+    "version": "1.0.0",
+    "environment": {
+        "center_point": [
+            -1.242,
+            116.856
+        ],
+        "danger_zone_m": 5000,
+        "weather_multiplier": 1.0
+    },
+    "ranges": {
+        "RADAR_EW": 450000,
+        "RADAR_KRI": 200000,
+        "RADAR_ATC": 150000,
+        "RADAR_LOCAL": 60000,
+        "WEAPON_MISSILE": 40000,
+        "WEAPON_CANNON": 4000
+    },
+    "assets": {
+        "sensors": [
+            {
+                "id": "EW-01",
+                "type": "RADAR_EW",
+                "lat": -1.242,
+                "lng": 116.856,
+                "label": "Radar EW IKN"
+            },
+            {
+                "id": "KRI-365",
+                "type": "RADAR_KRI",
+                "lat": -1.55,
+                "lng": 117.45,
+                "label": "KRI Diponegoro"
+            }
+        ],
+        "effectors": [
+            {
+                "id": "SAM-01",
+                "type": "MISSILE",
+                "lat": -1.15,
+                "lng": 116.80,
+                "label": "Satbak Rudal Utama"
+            }
+        ]
+    }
+}
