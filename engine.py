@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, jsonify, send_from_directory, request
 import json
 import math
 import os
@@ -33,12 +33,24 @@ def process_threat(target_lat, target_lng):
         print("Status: WITHIN MISSILE RANGE - READY TO ENGAGE")
     elif dist <= config['ranges']['RADAR_EW']:
         print("Status: DETECTED BY EW RADAR")
-    else:
-        print("Status: OUTSIDE DEFENSE PERIMETER")
+    
+    status = "OUTSIDE DEFENSE PERIMETER"
+    if dist <= config['ranges']['WEAPON_MISSILE']:
+        status = "WITHIN MISSILE RANGE - READY TO ENGAGE"
+    elif dist <= config['ranges']['RADAR_EW']:
+        status = "DETECTED BY EW RADAR"
+        
+    return {"distance_km": round(dist/1000, 2), "status": status}
 
 @app.route('/')
 def index():
     return send_from_directory('.', 'index.html')
+
+@app.route('/api/analyze', methods=['POST'])
+def analyze_threat():
+    data = request.json
+    result = process_threat(data['lat'], data['lng'])
+    return jsonify(result)
 
 @app.route('/api/config')
 def get_config():
